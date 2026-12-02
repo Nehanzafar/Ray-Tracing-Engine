@@ -16,7 +16,7 @@ public:
         const Vec3& lookAt,
         const Vec3& up,
         double verticalFov,
-        double aspectRation
+        double aspectRatio
     );
     Ray getRay(double u, double v) const;
 };
