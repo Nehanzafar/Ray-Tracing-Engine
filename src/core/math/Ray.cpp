@@ -1,20 +1,19 @@
-#include "Ray.h"
-using namespace std;
+#include "Core/Ray.h"
 
-Ray::Ray(const Vec3 &origin, const Vec3 &direction)
+RayTracer::Ray::Ray(const Vec3 &origin, const Vec3 &direction)
     : origin(origin), direction(direction) {}
 
-Vec3 Ray::getOrigin() const
+Vec3 RayTracer::Ray::getOrigin() const
 {
     return origin;
 }
 
-Vec3 Ray::getDirection() const
+Vec3 RayTracer::Ray::getDirection() const
 {
     return direction;
 }
 
-Vec3 Ray::at(double t) const
+Vec3 RayTracer::Ray::at(double t) const
 {
     return origin + (direction * t);
 }

@@ -1,5 +1,5 @@
 #include <iostream>
-#include "Vec3.h"
+#include "Math/Vec3.h"
 #include "cmath"
 using namespace std;
 

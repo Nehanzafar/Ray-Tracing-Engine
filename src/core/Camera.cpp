@@ -1,6 +1,6 @@
-#include "Camera.h"
+#include "Core/Camera.h"
 #include <cmath>
-using namespace std;
+using namespace RayTracer;
 
 Camera::Camera(
     const Vec3 &lookFrom,
@@ -8,8 +8,11 @@ Camera::Camera(
     const Vec3 &up,
     double verticalFov,
     double aspectRatio)
+        : origin(lookFrom),
+            horizontal(lookFrom),
+            vertical(lookFrom),
+            lowerLeftCorner(lookFrom)
 {
-    this->origin = lookFrom;
     // Calculating The Three perpendicular vectors for the camera
     Vec3 W = origin - lookAt;
     W.normalized();
