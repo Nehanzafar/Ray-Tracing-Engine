@@ -63,7 +63,7 @@ RayTracer::Color &RayTracer::Color::operator/=(double t)
 }
 
 // Color Utilities
-void Color::clamp() {//restricts a value to a specified range, it keeps RGB components between 0.0 and 1.0.
+void RayTracer::Color::clamp() {//restricts a value to a specified range, it keeps RGB components between 0.0 and 1.0.
     if (r < 0.0) r = 0.0;
     if (r > 1.0) r = 1.0;
 
@@ -84,9 +84,9 @@ bool RayTracer::Color::is_black() const
     return (r == 0.0 && g == 0.0 && b == 0.0);
 }
 
-Color Color::gamma_correct(double gamma) const {
+RayTracer::Color RayTracer::Color::gamma_correct(double gamma) const {
     if (gamma <= 0.0) {
-        throw invalid_argument("Gamma must be greater than zero!");
+        throw std::invalid_argument("Gamma must be greater than zero!");
     }
     //Applying Gamma corrections
     // Formula: C_corrected = C^(1/gamma)
@@ -95,25 +95,25 @@ Color Color::gamma_correct(double gamma) const {
     // 1/gamma = Reciprocal of gamma.
     // C_corrected = New gamma-corrected component.
     return Color(
-        pow(max(0.0, r), 1.0 / gamma), // Red:
-        pow(max(0.0, g), 1.0 / gamma), // Green:
-        pow(max(0.0, b), 1.0 / gamma)  // Blue:
+        pow(std::max(0.0, r), 1.0 / gamma), // Red:
+        pow(std::max(0.0, g), 1.0 / gamma), // Green:
+        pow(std::max(0.0, b), 1.0 / gamma)  // Blue:
     );
 }
 
 // Image Output Utilities
-int Color::to_int_r() const {
-    Color temp = *this;
+int RayTracer::Color::to_int_r() const {
+    RayTracer::Color temp = *this;
     temp.clamp();
     return static_cast<int>(std::round(temp.r * 255));
 }
-int Color::to_int_g() const {
-    Color temp = *this;
+int RayTracer::Color::to_int_g() const {
+    RayTracer::Color temp = *this;
     temp.clamp();
     return static_cast<int>(std::round(temp.g * 255));
 }
-int Color::to_int_b() const {
-    Color temp = *this;
+int RayTracer::Color::to_int_b() const {
+    RayTracer::Color temp = *this;
     temp.clamp();
     return static_cast<int>(std::round(temp.b * 255));
 }
