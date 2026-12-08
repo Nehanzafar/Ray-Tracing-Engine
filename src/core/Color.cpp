@@ -1,58 +1,66 @@
 #include <iostream>
-#include "Color.h"
+#include "Math/Color.h"
 #include <stdexcept>
 #include <algorithm>
 #include <cmath>
-using namespace std;
 
 // Default Constructor
-Color::Color() : r(0.0), g(0.0), b(0.0) {}
+RayTracer::Color::Color() : r(0.0), g(0.0), b(0.0) {}
 
 // Parameterized Constructor
-Color::Color(double r, double g, double b): r(r), g(g), b(b) {}
+RayTracer::Color::Color(double r, double g, double b) : r(r), g(g), b(b) {}
 
 // Arithmetic Operators
 // Addition
-Color Color::operator+(const Color& c) const {
-    return Color(r + c.r, g + c.g, b + c.b);
+RayTracer::Color RayTracer::Color::operator+(const Color &c) const
+{
+    return RayTracer::Color(r + c.r, g + c.g, b + c.b);
 }
 // Subtraction
-Color Color::operator-(const Color& c) const {
-    return Color(r - c.r, g - c.g, b - c.b);
+RayTracer::Color RayTracer::Color::operator-(const RayTracer::Color &c) const
+{
+    return RayTracer::Color(r - c.r, g - c.g, b - c.b);
 }
 // Scalar Multiplication
-Color Color::operator*(double t) const {
-    return Color(r * t, g * t, b * t);
+RayTracer::Color RayTracer::Color::operator*(double t) const
+{
+    return RayTracer::Color(r * t, g * t, b * t);
 }
 // Component-wise Multiplication
-Color Color::operator*(const Color& c) const {
-    return Color(r * c.r, g * c.g, b * c.b);
+RayTracer::Color RayTracer::Color::operator*(const RayTracer::Color &c) const
+{
+    return RayTracer::Color(r * c.r, g * c.g, b * c.b);
 }
 // Division
-Color Color::operator/(double t) const {
-    if (t == 0.0) {
-        throw invalid_argument("Division by zero");
+RayTracer::Color RayTracer::Color::operator/(double t) const
+{
+    if (t == 0.0)
+    {
+        throw std::invalid_argument("Division by zero");
     }
-    return Color(r / t, g / t, b / t);
+    return RayTracer::Color(r / t, g / t, b / t);
 }
 // Assignment Operators
-Color& Color::operator+=(const Color& c) {
+RayTracer::Color &RayTracer::Color::operator+=(const Color &c)
+{
     *this = *this + c;
     return *this;
 }
-Color& Color::operator-=(const Color& c) {
+RayTracer::Color &RayTracer::Color::operator-=(const RayTracer::Color &c)
+{
     *this = *this - c;
     return *this;
 }
-Color& Color::operator*=(double t) {
+RayTracer::Color &RayTracer::Color::operator*=(double t)
+{
     *this = *this * t;
     return *this;
 }
-Color& Color::operator/=(double t) {
+RayTracer::Color &RayTracer::Color::operator/=(double t)
+{
     *this = *this / t;
     return *this;
 }
-
 
 // Color Utilities
 void Color::clamp() {//restricts a value to a specified range, it keeps RGB components between 0.0 and 1.0.
@@ -66,11 +74,13 @@ void Color::clamp() {//restricts a value to a specified range, it keeps RGB comp
     if (b > 1.0) b = 1.0;
 }
 
-double Color::brightness() const {
+double RayTracer::Color::brightness() const
+{
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-bool Color::is_black() const {
+bool RayTracer::Color::is_black() const
+{
     return (r == 0.0 && g == 0.0 && b == 0.0);
 }
 
@@ -109,9 +119,11 @@ int Color::to_int_b() const {
 }
 
 // Static Utility Functions
-Color Color::black() { return Color(0.0, 0.0, 0.0);}
-Color Color::white() { return Color(1.0, 1.0, 1.0);}
-Color Color::red() { return Color(1.0, 0.0, 0.0);}
-Color Color::green() { return Color(0.0, 1.0, 0.0);}
-Color Color::blue() { return Color(0.0, 0.0, 1.0);
+RayTracer::Color RayTracer::Color::black() { return RayTracer::Color(0.0, 0.0, 0.0); }
+RayTracer::Color RayTracer::Color::white() { return RayTracer::Color(1.0, 1.0, 1.0); }
+RayTracer::Color RayTracer::Color::red() { return RayTracer::Color(1.0, 0.0, 0.0); }
+RayTracer::Color RayTracer::Color::green() { return RayTracer::Color(0.0, 1.0, 0.0); }
+RayTracer::Color RayTracer::Color::blue()
+{
+    return Color(0.0, 0.0, 1.0);
 }

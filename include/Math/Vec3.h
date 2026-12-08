@@ -1,3 +1,4 @@
+#pragma once
 #ifndef VEC3_H
 #define vec3_h
 
