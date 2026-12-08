@@ -5,7 +5,6 @@
 
 namespace RayTracer
 {
-
     class Color
     {
     public:

@@ -1,12 +1,11 @@
-#include <iostream>
 #include "Rendering/Renderer.h"
 #include "Rendering/Image.h"
 #include "raylib.h"
 
 int main()
 {
-    const int width = 800;
-    const int height = 450;
+    const int width = 1600;
+    const int height = 900;
 
     InitWindow(width, height, "Ray Tracing Engine");
     SetTargetFPS(60);
@@ -22,7 +21,7 @@ int main()
     // Init Camera and scne
     RayTracer::Camera camera(
         Vec3(0, 0, 0),
-        Vec3(0, 0, -1),
+        Vec3(-2, 1, 4),
         Vec3(0, 1, 0),
         90.0,
         16.0 / 9.0);

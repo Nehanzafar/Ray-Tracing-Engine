@@ -1,6 +1,7 @@
 #include "Rendering/Renderer.h"
 #include <algorithm>
 #include <cmath>
+#include <random>
 
 void Renderer::render(
     const Scene &scene,
@@ -38,6 +39,10 @@ RayTracer::Color Renderer::traceRay(const RayTracer::Ray &ray, const Scene &scen
     Vec3 direction = ray.getDirection();
 
     double t = 0.5 * (direction.y + 1.0);
+    // std::random_device rd;
+    // std::mt19937 gen(rd());
+    // std::uniform_real_distribution<float> dist(0.0f, 1.0f);
 
     return (RayTracer::Color(1.0, 1.0, 1.0) * (0.5 - t)) + (RayTracer::Color(0.5, 0.7, 1.0) * t);
+    // return (RayTracer::Color(dist(gen), dist(gen), dist(gen)));
 }
