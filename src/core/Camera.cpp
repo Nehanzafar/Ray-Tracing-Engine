@@ -8,19 +8,15 @@ Camera::Camera(
     const Vec3 &up,
     double verticalFov,
     double aspectRatio)
-        : origin(lookFrom),
-            horizontal(lookFrom),
-            vertical(lookFrom),
-            lowerLeftCorner(lookFrom)
+    : origin(lookFrom),
+      horizontal(lookFrom),
+      vertical(lookFrom),
+      lowerLeftCorner(lookFrom)
 {
     // Calculating The Three perpendicular vectors for the camera
-    Vec3 W = origin - lookAt;
-    W.normalized();
-    Vec3 U = up;
-    U.cross(W);
-    U.normalized();
-    Vec3 V = U;
-    V.cross(W);
+    Vec3 W = (origin - lookAt).normalized();
+    Vec3 U = up.cross(W).normalized();
+    Vec3 V = W.cross(U);
 
     // Calculate the viewport height
     constexpr double pi = 3.14159265358979323846;

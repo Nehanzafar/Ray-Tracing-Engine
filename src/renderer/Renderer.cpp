@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cmath>
 #include <random>
+#include "Geometry/Sphere.h"
 
 void Renderer::render(
     const Scene &scene,
@@ -36,6 +37,15 @@ void Renderer::render(
 
 RayTracer::Color Renderer::traceRay(const RayTracer::Ray &ray, const Scene &scene)
 {
+    const Vec3 center(7, 0, -5);
+    Sphere sphere(center, 1, &Material());
+
+    HitRecord h;
+    if (sphere.hit(ray, 0, 1, h))
+    {
+        return RayTracer::Color(1.0, 0.0, 0.0);
+    }
+
     Vec3 direction = ray.getDirection();
 
     double t = 0.5 * (direction.y + 1.0);

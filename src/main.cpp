@@ -21,7 +21,7 @@ int main()
     // Init Camera and scne
     RayTracer::Camera camera(
         Vec3(0, 0, 0),
-        Vec3(0, 5, 100),
+        Vec3(0, 0, -1),
         Vec3(0, 1, 0),
         90.0,
         16.0 / 9.0);
