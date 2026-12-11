@@ -2,7 +2,7 @@
 #include <cmath>
 #include <stdexcept>
 
-Sphere::Sphere(const Vec3 &center, double radius, const Material *material) : center_(center), radius_(radius), material_(material)
+Sphere::Sphere(const Vec3 &center, double radius, const RayTracer::Material *material) : center_(center), radius_(radius), material_(material)
 {
     if (radius <= 0)
     {
@@ -17,29 +17,32 @@ bool Sphere::
 {
     const Vec3 oc = ray.getOrigin() - center_;
     const double a = ray.getDirection().dot(ray.getDirection());
-    const double b = oc.dot(ray.getDirection() * -2);
+    const double b = oc.dot(ray.getDirection());
     const double c = oc.dot(oc) - radius_ * radius_;
 
-    const double discriminant = b * b - 4 * (a * c);
-    return discriminant >= 0.0; // ray misses the sphere
-    if (discriminant >= 0.0)
+    const double discriminant = b * b - (a * c);
+    if (discriminant < 0.0)
     {
+        return false;
     }
-    // const double sqrt_d = std::sqrt(discriminant);
+    const double sqrt_d = std::sqrt(discriminant);
     // Try the nearer root first; fall back to the farther one
     // (that happens when the ray starts inside the sphere, e.g. glass).
-    // double root = (-b - sqrt_d) / a;
-    // if (root <= t_min || root >= t_max) {
-    //     root = (-b + sqrt_d) / a;
-    //     if (root <= t_min || root >= t_max) {
-    //         return false;
-    //     }
-    // }
+    // This checks it satisfies the lower bound then check the upper bound if it doesnt satisfy lower don't check upper
+    double root = (-b - sqrt_d) / a;
+    if (root <= t_min || root >= t_max)
+    {
+        root = (-b + sqrt_d) / a;
+        if (root <= t_min || root >= t_max)
+        {
+            return false;
+        }
+    }
 
-    // record.t = root;
-    // record.point = ray.at(root);
-    // const Vec3 outward_normal = (record.point - center_) * (1.0 / radius_);
-    // record.set_face_normal(ray, outward_normal);
-    // record.material = material_;
+    record.t = root;
+    record.point = ray.at(root);
+    const Vec3 outward_normal = (record.point - center_) * (1.0 / radius_);
+    record.set_face_normal(ray, outward_normal);
+    record.material = material_;
     return true;
 }

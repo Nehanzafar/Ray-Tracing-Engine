@@ -1,12 +1,9 @@
 #include "Rendering/Renderer.h"
-#include <algorithm>
-#include <cmath>
-#include <random>
+#include "RTConstants.h"
 #include "Geometry/Sphere.h"
 
 void Renderer::render(
     const Scene &scene,
-    const RayTracer::Camera &camera,
     RayTracer::ImageBuffer &image)
 {
     int width = image.getWidth();
@@ -16,19 +13,19 @@ void Renderer::render(
     {
         for (int x = 0; x < width; x++)
         {
-            double u = (x + 0.5) / height;
+            double u = (x + 0.5) / width;
             double v = 1.0 - (y + 0.5) / height;
 
-            RayTracer::Ray ray = camera.getRay(u, v);
+            RayTracer::Ray ray = (scene.getCamera()).getRay(u, v);
 
             RayTracer::Color pixelColor = traceRay(ray, scene);
-
+            pixelColor.clamp();
             // temporary need rayyan to implement color
             image.setPixel(
                 x, y,
-                static_cast<uint8_t>(255 * std::clamp(pixelColor.r, 0.0, 1.0)),
-                static_cast<uint8_t>(255 * std::clamp(pixelColor.g, 0.0, 1.0)),
-                static_cast<uint8_t>(255 * std::clamp(pixelColor.b, 0.0, 1.0))
+                static_cast<uint8_t>(255 * pixelColor.r),
+                static_cast<uint8_t>(255 * pixelColor.g),
+                static_cast<uint8_t>(255 * pixelColor.b)
 
             );
         }
@@ -37,13 +34,12 @@ void Renderer::render(
 
 RayTracer::Color Renderer::traceRay(const RayTracer::Ray &ray, const Scene &scene)
 {
-    const Vec3 center(7, 0, -5);
-    Sphere sphere(center, 1, &Material());
 
-    HitRecord h;
-    if (sphere.hit(ray, 0, 1, h))
+    HitRecord rec;
+    if (scene.hit(ray, 0.0, infinity, rec))
     {
-        return RayTracer::Color(1.0, 0.0, 0.0);
+
+        return (RayTracer::Color(1, 1, 1) + static_cast<RayTracer::Color>(rec.normal)) * 0.5;
     }
 
     Vec3 direction = ray.getDirection();

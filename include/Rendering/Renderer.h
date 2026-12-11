@@ -12,7 +12,6 @@ class Renderer
 public:
     void render(
         const Scene &scene,
-        const RayTracer::Camera &camera,
         RayTracer::ImageBuffer &image);
 
 private:

@@ -10,6 +10,8 @@ RayTracer::Color::Color() : r(0.0), g(0.0), b(0.0) {}
 // Parameterized Constructor
 RayTracer::Color::Color(double r, double g, double b) : r(r), g(g), b(b) {}
 
+RayTracer::Color::Color(const Vec3 &vec) : r(vec.x), b(vec.y), g(vec.z) {}
+
 // Arithmetic Operators
 // Addition
 RayTracer::Color RayTracer::Color::operator+(const Color &c) const

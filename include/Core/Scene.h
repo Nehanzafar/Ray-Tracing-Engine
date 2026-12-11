@@ -1,9 +1,32 @@
 #pragma once
 #ifndef SCENE_H
 #define SCENE_H
-
+#include "Core/Hittable.h"
+#include "RTConstants.h"
+#include <vector>
+#include "Core/Camera.h"
 class Scene
 {
+private:
+    // different data type could be used here
+    std::vector<std::shared_ptr<Hittable>> objects; // This is the list of the objects in the screen
+    RayTracer::Camera RTcamera;
+    RayTracer::Color backgroundColor;
+
+public:
+    // Constructors to initialize the scene
+    Scene();
+    Scene(std::shared_ptr<Hittable> object);
+    void addObject(std::shared_ptr<Hittable> object);
+    void setBackground(RayTracer::Color color);
+    void setCamera(
+        Vec3 lookFrom,
+        Vec3 lookAt,
+        Vec3 Up,
+        double FOV,
+        double aspectRatio);
+    RayTracer::Camera getCamera() const;
+    bool hit(const RayTracer::Ray &ray, double tmin, double tmax, HitRecord &record) const;
 };
 
 #endif

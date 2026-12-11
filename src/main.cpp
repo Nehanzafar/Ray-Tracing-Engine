@@ -1,8 +1,11 @@
 #include "Rendering/Renderer.h"
 #include "Rendering/Image.h"
+#include "Geometry/Sphere.h"
+#include "Materials/Material.h"
 #include "raylib.h"
+#include <memory>
 
-int main()
+int main(int argc, char *argv[])
 {
     const int width = 1600;
     const int height = 900;
@@ -19,17 +22,25 @@ int main()
     UnloadImage(blank);
 
     // Init Camera and scne
-    RayTracer::Camera camera(
-        Vec3(0, 0, 0),
-        Vec3(0, 0, -1),
-        Vec3(0, 1, 0),
-        90.0,
-        16.0 / 9.0);
+
     Scene scene;
+    scene.setCamera(Vec3(0, 0, 0),
+                    Vec3(0, 0, -1),
+                    Vec3(0, 1, 0),
+                    90.0,
+                    16.0 / 9.0);
 
     // Init the renderer
     Renderer renderer;
-    renderer.render(scene, camera, image);
+
+    // Add the objects
+    scene.addObject(
+        std::make_shared<Sphere>(Vec3(0, 0, -1), 0.5, &RayTracer::Material()));
+
+    scene.addObject(
+        std::make_shared<Sphere>(Vec3(0, -100.5, -1), 100, &RayTracer::Material()));
+
+    renderer.render(scene, image);
 
     while (!WindowShouldClose())
     {

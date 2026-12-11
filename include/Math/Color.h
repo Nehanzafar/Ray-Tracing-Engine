@@ -1,7 +1,7 @@
 #pragma once
 #ifndef COLOR_H
 #define COLOR_H
-
+#include "Math/Vec3.h"
 
 namespace RayTracer
 {
@@ -13,6 +13,7 @@ namespace RayTracer
         // Constructors
         Color();
         Color(double r, double g, double b);
+        Color(const Vec3 &vec);
         // Arithmetic operators
         Color operator+(const Color &c) const;
         Color operator-(const Color &c) const;

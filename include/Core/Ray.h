@@ -6,7 +6,7 @@
 namespace RayTracer
 {
 
-class Ray
+    class Ray
     {
     private:
         Vec3 origin;
