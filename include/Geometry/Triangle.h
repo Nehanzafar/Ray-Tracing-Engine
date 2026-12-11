@@ -1,27 +1,29 @@
 #pragma once
-#ifndef SPHERE_H
-#define SPHERE_H
+#ifndef TRIANGLE_H
+#define TRIANGLE_H
 #include "Core/Hittable.h"
-#include "Math/Vec3.h"
-#include "Core/Ray.h"
+#include "RTConstants.h"
+#include "Materials/Material.h"
 
 // Vertices in counter-clockwise order (seen from the front) give the
 // outward normal (v1 - v0) x (v2 - v0).
-class Triangle : public Hittable {
+class Triangle : public Hittable
+{
 private:
     Vec3 v0_, v1_, v2_;
     Vec3 edge1_, edge2_; // precomputed: v1 - v0, v2 - v0
     Vec3 normal_;        // precomputed, normalized
-    const Material* material_;
+    const RayTracer::Material *material_;
+
 public:
-    Triangle(const Vec3& v0, const Vec3& v1, const Vec3& v2, const Material* material);
+    Triangle(const Vec3 &v0, const Vec3 &v1, const Vec3 &v2, const RayTracer::Material *material);
 
-    bool hit(const RayTracer::Ray& ray, double t_min, double t_max, HitRecord& record) const override;
+    bool hit(const RayTracer::Ray &ray, Interval ray_t, HitRecord &record) const override;
 
-    const Vec3& v0() const { return v0_; }
-    const Vec3& v1() const { return v1_; }
-    const Vec3& v2() const { return v2_; }
-    const Vec3& normal() const { return normal_; }
+    const Vec3 &v0() const { return v0_; }
+    const Vec3 &v1() const { return v1_; }
+    const Vec3 &v2() const { return v2_; }
+    const Vec3 &normal() const { return normal_; }
 };
 
 #endif

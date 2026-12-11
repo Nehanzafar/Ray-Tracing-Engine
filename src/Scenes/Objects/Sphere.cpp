@@ -13,7 +13,7 @@ Sphere::Sphere(const Vec3 &center, double radius, const RayTracer::Material *mat
 // Solve |O + tD - C|^2 = r^2, a quadratic in t:
 //   a t^2 + 2 b t + c = 0, with a = D.D, h = (O-C).D, c = (O-C).(O-C) - r^2
 bool Sphere::
-    hit(const RayTracer::Ray &ray, double t_min, double t_max, HitRecord &record) const
+    hit(const RayTracer::Ray &ray, Interval ray_t, HitRecord &record) const
 {
     const Vec3 oc = ray.getOrigin() - center_;
     const double a = ray.getDirection().dot(ray.getDirection());
@@ -30,10 +30,10 @@ bool Sphere::
     // (that happens when the ray starts inside the sphere, e.g. glass).
     // This checks it satisfies the lower bound then check the upper bound if it doesnt satisfy lower don't check upper
     double root = (-b - sqrt_d) / a;
-    if (root <= t_min || root >= t_max)
+    if (!ray_t.surrounds(root))
     {
         root = (-b + sqrt_d) / a;
-        if (root <= t_min || root >= t_max)
+        if (!ray_t.surrounds(root))
         {
             return false;
         }

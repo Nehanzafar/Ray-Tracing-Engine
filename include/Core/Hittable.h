@@ -2,8 +2,7 @@
 #ifndef HITTABLE_H
 #define HITTABLE_H
 
-#include "math/Vec3.h"
-#include "Ray.h"
+#include "RTConstants.h"
 #include "Materials/Material.h"
 
 // Everything the shading system needs to know about a single ray-object hit.
@@ -28,7 +27,7 @@ class Hittable
 public:
     // Returns true if the ray hits this object with t in the open range (t_min, t_max).
     // On a hit, record is filled in.
-    virtual bool hit(const RayTracer::Ray &ray, double t_min, double t_max, HitRecord &record) const = 0;
+    virtual bool hit(const RayTracer::Ray &ray, Interval ray_t, HitRecord &record) const = 0;
 
     virtual ~Hittable() = default;
 };

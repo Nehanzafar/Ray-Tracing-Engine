@@ -1,40 +1,46 @@
 #include "Geometry/Plane.h"
 
-#include <cmath>       
-#include <stdexcept>  
+#include <cmath>
+#include <stdexcept>
 
-namespace {constexpr double kParallelEpsilon = 1e-8;}
+namespace
+{
+    constexpr double kParallelEpsilon = 1e-8;
+}
 
-Plane::Plane(const Vec3& point, const Vec3& normal, const Material* material): point_(point), normal_(normal), material_(material) {
+Plane::Plane(const Vec3 &point, const Vec3 &normal, const RayTracer::Material *material) : point_(point), normal_(normal), material_(material)
+{
 
-    if (normal.length() < 1e-12) {
+    if (normal.length() < 1e-12)
+    {
         throw std::invalid_argument("Plane normal must not be the zero vector");
     }
     // Make the normal length 1. Lighting needs unit normals. Doing it once here means hit() never has to do it.
     normal_ = normal.normalized();
 }
 
-
-bool Plane::hit(const RayTracer::Ray& ray, double t_min, double t_max, HitRecord& record) const {
+bool Plane::hit(const RayTracer::Ray &ray, Interval ray_t, HitRecord &record) const
+{
 
     const double denom = ray.getDirection().dot(normal_);
-    if (std::fabs(denom) < kParallelEpsilon) {
-        return false;   // parallel so no hit
+    if (std::fabs(denom) < kParallelEpsilon)
+    {
+        return false; // parallel so no hit
     }
     const double t = (point_ - ray.getOrigin()).dot(normal_) / denom;
 
-    if (t <= t_min || t >= t_max) {
+    if (!ray_t.surrounds(t))
+    {
         return false;
     }
 
-    //Real hit so we will save the results
-    record.t = t;                          
-    record.point = ray.at(t);              
-    record.set_face_normal(ray, normal_);  
-    record.material = material_;           
+    // Real hit so we will save the results
+    record.t = t;
+    record.point = ray.at(t);
+    record.set_face_normal(ray, normal_);
+    record.material = material_;
     return true;
 }
-
 
 // Plane::hit  -  ray-plane intersection
 //

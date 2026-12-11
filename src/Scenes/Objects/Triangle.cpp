@@ -2,50 +2,63 @@
 
 #include <cmath>
 #include <stdexcept>
+#include <iostream>
 
-namespace {constexpr double kParallelEpsilon = 1e-8;}
+namespace
+{
+    constexpr double kParallelEpsilon = 1e-8;
+}
 
-Triangle::Triangle(const Vec3& v0, const Vec3& v1, const Vec3& v2, const Material* material): v0_(v0), v1_(v1), v2_(v2),edge1_(v1 - v0), edge2_(v2 - v0),
-normal_(0.0, 0.0, 0.0),material_(material) {
+Triangle::Triangle(const Vec3 &v0, const Vec3 &v1, const Vec3 &v2, const RayTracer::Material *material) : v0_(v0), v1_(v1), v2_(v2), edge1_(v1 - v0), edge2_(v2 - v0),
+                                                                                                          normal_(0.0, 0.0, 0.0), material_(material)
+{
     const Vec3 n = edge1_.cross(edge2_);
-    if (n.length() < 1e-12) {
+    if (n.length() < 1e-12)
+    {
         throw std::invalid_argument("Triangle is degenerate (vertices are collinear)");
     }
     normal_ = n.normalized();
 }
 
-//Using Moller-Trumblore Algorithm
-bool Triangle::hit(const RayTracer::Ray& ray, double t_min, double t_max, HitRecord& record) const{
-    
-    const Vec3 p = ray.getDirection().cross(edge2_);// helper vector which is reused for u
-    //Calculating the determinant
-    //det tells us how the ray crosses the triangle's plane.
-    //det > 0 ray hits the FRONT of the triangle
-    //det < 0 ray hits the BACK of the triangle
-    //det ~ 0ray is parallel to the triangle(never intersects)
+// Using Moller-Trumblore Algorithm
+bool Triangle::hit(const RayTracer::Ray &ray, Interval ray_t, HitRecord &record) const
+{
+
+    const Vec3 p = ray.getDirection().cross(edge2_); // helper vector which is reused for u
+    // Calculating the determinant
+    // det tells us how the ray crosses the triangle's plane.
+    // det > 0 ray hits the FRONT of the triangle
+    // det < 0 ray hits the BACK of the triangle
+    // det ~ 0ray is parallel to the triangle(never intersects)
+
     const double det = edge1_.dot(p);
-    if (std::fabs(det) < kParallelEpsilon) {
-        return false;// returns if det is basically zero so it never intersects
+
+    if (std::fabs(det) < kParallelEpsilon)
+    {
+        return false; // returns if det is basically zero so it never intersects
     }
     const double inv_det = 1.0 / det;
 
     const Vec3 s = ray.getOrigin() - v0_;
     const double u = s.dot(p) * inv_det;
-    if (u < 0.0 || u > 1.0) {
-        return false;   // outside triangle
+    if (u < 0.0 || u > 1.0)
+    {
+        return false; // outside triangle
     }
 
     const Vec3 q = s.cross(edge1_);
     const double v = ray.getDirection().dot(q) * inv_det;
-    if (v < 0.0 || u + v > 1.0) {
-        return false;   //outside triangle
+    if (v < 0.0 || u + v > 1.0)
+    {
+        return false; // outside triangle
     }
 
     const double t = edge2_.dot(q) * inv_det;
-    if (t <= t_min || t >= t_max) {
+    if (!ray_t.surrounds(t))
+    {
         return false;
     }
-    //Real hit so we will save the results
+    // Real hit so we will save the results
     record.t = t;
     record.point = ray.at(t);
     record.set_face_normal(ray, normal_);

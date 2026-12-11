@@ -5,6 +5,7 @@
 #include "RTConstants.h"
 #include <vector>
 #include "Core/Camera.h"
+
 class Scene
 {
 private:
@@ -19,6 +20,7 @@ public:
     Scene(std::shared_ptr<Hittable> object);
     void addObject(std::shared_ptr<Hittable> object);
     void setBackground(RayTracer::Color color);
+    RayTracer::Color getBackground() const;
     void setCamera(
         Vec3 lookFrom,
         Vec3 lookAt,
@@ -26,7 +28,7 @@ public:
         double FOV,
         double aspectRatio);
     RayTracer::Camera getCamera() const;
-    bool hit(const RayTracer::Ray &ray, double tmin, double tmax, HitRecord &record) const;
+    bool hit(const RayTracer::Ray &ray, Interval ray_t, HitRecord &record) const;
 };
 
 #endif

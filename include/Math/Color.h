@@ -26,6 +26,8 @@ namespace RayTracer
         Color &operator*=(double t);
         Color &operator/=(double t);
 
+        bool operator==(RayTracer::Color color);
+
         // Color utilities
         void clamp();                            // Restricts RGB values to the range [0, 1].
         double brightness() const;               // Calculates the perceived brightness of the color.

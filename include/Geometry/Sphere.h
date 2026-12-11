@@ -15,7 +15,7 @@ private:
 public:
     Sphere(const Vec3 &center, double radius, const RayTracer::Material *material);
 
-    bool hit(const RayTracer::Ray &ray, double t_min, double t_max, HitRecord &record) const override;
+    bool hit(const RayTracer::Ray &ray, Interval ray_t, HitRecord &record) const override;
 
     const Vec3 &center() const { return center_; }
     double radius() const { return radius_; }

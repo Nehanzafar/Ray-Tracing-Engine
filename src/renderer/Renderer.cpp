@@ -36,16 +36,24 @@ RayTracer::Color Renderer::traceRay(const RayTracer::Ray &ray, const Scene &scen
 {
 
     HitRecord rec;
-    if (scene.hit(ray, 0.0, infinity, rec))
+    if (scene.hit(ray, Interval(0, infinity), rec))
     {
-
+        // return (RayTracer::Color(1,0,0));
         return (RayTracer::Color(1, 1, 1) + static_cast<RayTracer::Color>(rec.normal)) * 0.5;
     }
 
-    Vec3 direction = ray.getDirection();
+    if (scene.getBackground() == RayTracer::Color(0, 0, 0))
+    {
 
-    double t = 0.5 * (direction.y + 1.0);
+        Vec3 direction = ray.getDirection();
 
-    // Lerping technique
-    return (RayTracer::Color(1.0, 1.0, 1.0) * (0.5 - t)) + (RayTracer::Color(0.5, 0.7, 1.0) * t);
+        double t = 0.5 * (direction.y + 1.0);
+
+        // Lerping technique
+        return (RayTracer::Color(1.0, 1.0, 1.0) * (0.5 - t)) + (RayTracer::Color(0.5, 0.7, 1.0) * t);
+    }
+    else
+    {
+        return scene.getBackground();
+    }
 }

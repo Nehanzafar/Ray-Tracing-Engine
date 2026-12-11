@@ -64,6 +64,13 @@ RayTracer::Color &RayTracer::Color::operator/=(double t)
     return *this;
 }
 
+bool RayTracer::Color::operator==(RayTracer::Color color)
+{
+    if (this->r == color.r && this->g == color.g && this->b == color.b)
+        return true;
+    return false;
+}
+
 // Color Utilities
 void RayTracer::Color::clamp()
 { // restricts a value to a specified range, it keeps RGB components between 0.0 and 1.0.

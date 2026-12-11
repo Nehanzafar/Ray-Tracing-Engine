@@ -30,5 +30,5 @@ inline double degrees_to_radians(double degrees)
 #include "Math/Color.h"
 #include "Core/Ray.h"
 #include "Math/Vec3.h"
-
+#include "Math/Interval.h"
 #endif

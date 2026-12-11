@@ -45,21 +45,27 @@ RayTracer::Camera Scene::getCamera() const
     return this->RTcamera;
 }
 
+RayTracer::Color Scene::getBackground() const
+{
+    return this->backgroundColor;
+}
+
 void Scene::setBackground(RayTracer::Color color)
 {
+
     this->backgroundColor = color;
 }
 
-bool Scene::hit(const RayTracer::Ray &ray, double tmin, double tmax, HitRecord &rec) const
+bool Scene::hit(const RayTracer::Ray &ray, Interval ray_t, HitRecord &rec) const
 
 {
     HitRecord temp_rec;
     bool hitAnything = false;
-    double closestSoFar = tmax;
+    double closestSoFar = ray_t.max;
 
     for (const auto &object : objects)
     {
-        if (object->hit(ray, tmin, closestSoFar, temp_rec))
+        if (object->hit(ray, Interval(ray_t.min, closestSoFar), temp_rec))
         {
             hitAnything = true;
             closestSoFar = temp_rec.t;
