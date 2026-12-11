@@ -38,7 +38,7 @@ bool Sphere::
             return false;
         }
     }
-
+    //Real hit so we will save the results
     record.t = root;
     record.point = ray.at(root);
     const Vec3 outward_normal = (record.point - center_) * (1.0 / radius_);
@@ -46,3 +46,37 @@ bool Sphere::
     record.material = material_;
     return true;
 }
+
+// Sphere::hit  -  ray-sphere intersection (quadratic equation)
+
+// Notation:  . = dot product
+//
+// Ray:     P(t) = O + t*D          (O = origin, D = direction)
+// Sphere:  (P - C) . (P - C) = r^2  (C = center, r = radius)
+//
+// Substitute ray into sphere, with oc = O - C:
+//   (oc + t*D) . (oc + t*D) = r^2
+//   (D . D) t^2 + 2 (oc . D) t + (oc . oc - r^2) = 0
+//
+// Quadratic  a t^2 + b t + c = 0,  using h = b / 2:
+//   a = D . D
+//   h = oc . D
+//   c = oc . oc - r^2
+//
+// Discriminant:
+//   disc = h^2 - 4* (a*c)
+//   disc < 0  -> miss
+//   disc = 0  -> ray touches sphere once
+//   disc > 0  -> ray enters and exits (two hits)
+//
+// Roots:
+//   t1 = (-h - sqrt(disc)) / a      (nearer hit, tried first)
+//   t2 = (-h + sqrt(disc)) / a      (farther hit, used if t1 is out of range)
+//
+// Hit condition:  t_min < t < t_max
+//
+// Results:
+//   Hit point:       P = O + t*D
+//   Outward normal:  N = (P - C) / r
+//   Front face:      D . N < 0  ->  front_face = true,  normal =  N
+//                    D . N >= 0 ->  front_face = false, normal = -N

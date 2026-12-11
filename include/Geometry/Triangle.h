@@ -22,8 +22,6 @@ public:
     const Vec3& v1() const { return v1_; }
     const Vec3& v2() const { return v2_; }
     const Vec3& normal() const { return normal_; }
-
-
 };
 
 #endif
