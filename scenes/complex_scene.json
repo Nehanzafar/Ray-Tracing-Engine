@@ -1,0 +1,102 @@
+{
+  "camera": {
+    "position": [0, 1.5, 2],
+    "look_at": [0, 0.5, -8],
+    "up": [0, 1, 0],
+    "fov": 60,
+    "aspect_ratio": 1.7778
+  },
+
+  "backgroundColor": [0.5, 0.7, 1.0],
+
+  "objects": [
+    {
+      "type": "plane",
+      "point": [0, -1, 0],
+      "normal": [0, 1, 0],
+      "material": { "color": [0.6, 0.6, 0.6] }
+    },
+    {
+      "type": "plane",
+      "point": [0, 0, -20],
+      "normal": [0, 0, 1],
+      "material": { "color": [0.9, 0.85, 0.7] }
+    },
+    {
+      "type": "plane",
+      "point": [-12, 0, 0],
+      "normal": [1, 0, 0],
+      "material": { "color": [0.4, 0.5, 0.8] }
+    },
+
+    {
+      "type": "triangle",
+      "vertices": [[2.5, -1, -7.5], [5.5, -1, -7.5], [4, 2, -9]],
+      "material": { "color": [1.0, 0.8, 0.2] }
+    },
+    {
+      "type": "triangle",
+      "vertices": [[5.5, -1, -7.5], [5.5, -1, -10.5], [4, 2, -9]],
+      "material": { "color": [0.9, 0.5, 0.1] }
+    },
+    {
+      "type": "triangle",
+      "vertices": [[5.5, -1, -10.5], [2.5, -1, -10.5], [4, 2, -9]],
+      "material": { "color": [1.0, 0.8, 0.2] }
+    },
+    {
+      "type": "triangle",
+      "vertices": [[2.5, -1, -10.5], [2.5, -1, -7.5], [4, 2, -9]],
+      "material": { "color": [0.9, 0.5, 0.1] }
+    },
+
+    {
+      "type": "sphere",
+      "center": [-3, 0.5, -8],
+      "radius": 1.5,
+      "material": { "color": [0.9, 0.1, 0.1] }
+    },
+    {
+      "type": "sphere",
+      "center": [0, -0.4, -6],
+      "radius": 0.6,
+      "material": { "color": [1.0, 0.85, 0.0] }
+    },
+    {
+      "type": "sphere",
+      "center": [-6, 0, -12],
+      "radius": 1,
+      "material": { "color": [0.1, 0.3, 0.9] }
+    },
+    {
+      "type": "sphere",
+      "center": [0, 3, -10],
+      "radius": 1,
+      "material": { "color": [0.7, 0.2, 0.8] }
+    },
+    {
+      "type": "sphere",
+      "center": [-1.5, -0.7, -4],
+      "radius": 0.3,
+      "material": { "color": [0.1, 0.8, 0.3] }
+    },
+    {
+      "type": "sphere",
+      "center": [1.2, -0.7, -3.5],
+      "radius": 0.3,
+      "material": { "color": [0.2, 0.9, 0.9] }
+    },
+    {
+      "type": "sphere",
+      "center": [2, -0.5, -5],
+      "radius": 0.5,
+      "material": { "color": [1.0, 0.4, 0.6] }
+    },
+    {
+      "type": "sphere",
+      "center": [-8, -0.2, -6],
+      "radius": 0.8,
+      "material": { "color": [0.95, 0.95, 0.95] }
+    }
+  ]
+}

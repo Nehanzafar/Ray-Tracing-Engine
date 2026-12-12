@@ -1,8 +1,7 @@
 #pragma once
 #ifndef CAMERA_H
 #define CAMERA_H
-#include "Core/Ray.h"
-#include "Math/Vec3.h"
+#include "RTConstants.h"
 
 namespace RayTracer
 {
@@ -14,6 +13,11 @@ namespace RayTracer
         Vec3 horizontal;
         Vec3 vertical;
         Vec3 lowerLeftCorner;
+        int samples_per_pixel = 5;
+        double pixel_samples_scale;
+
+        int imageHeight;
+        int imageWidth;
 
     public:
         Camera(
@@ -23,6 +27,11 @@ namespace RayTracer
             double verticalFov,
             double aspectRatio);
         Ray getRay(double u, double v) const;
+        Vec3 sample_square() const;
+        void setSamplesPerPixel(int num);
+        int getSamplesPerPixel();
+        void setImageHeight(int imageHeight);
+        void setImageWidth(int imageWidth);
     };
 }
 

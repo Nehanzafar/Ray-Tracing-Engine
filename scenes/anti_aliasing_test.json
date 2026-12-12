@@ -1,0 +1,29 @@
+{
+  "camera": {
+    "position": [0, 0, 0],
+    "look_at": [0, 0, -1],
+    "up": [0, 1, 0],
+    "fov": 70,
+    "aspect_ratio": 1.7778
+  },
+  "backgroundColor": [1, 1, 1],
+  "objects": [
+    {
+      "type": "triangle",
+      "vertices": [
+        [-4, -2, -6],
+        [4, -1.5, -6],
+        [-1, 2.5, -6]
+      ],
+      "material": {
+        "color": [0, 0, 0]
+      }
+    }
+  ],
+  "render": {
+    "samples_per_pixel": 16,
+    "max_depth": 1,
+    "use_bvh": true,
+    "output": "output/antialiasing_triangle.png"
+  }
+}

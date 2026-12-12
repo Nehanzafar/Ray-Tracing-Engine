@@ -9,18 +9,26 @@ void Renderer::render(
     int width = image.getWidth();
     int height = image.getHeight();
 
+    RayTracer::Camera camera = scene.getCamera();
+    camera.setImageHeight(height);
+    camera.setImageWidth(width);
+
     for (int y = 0; y < height; y++)
     {
         for (int x = 0; x < width; x++)
         {
             double u = (x + 0.5) / width;
             double v = 1.0 - (y + 0.5) / height;
+            RayTracer::Color pixelColor(0, 0, 0);
+            for (int sample = 0; sample < camera.getSamplesPerPixel(); sample++)
+            {
+                RayTracer::Ray ray = (camera).getRay(u, v);
+                pixelColor += traceRay(ray, scene);
+            }
+            pixelColor /= camera.getSamplesPerPixel();
 
-            RayTracer::Ray ray = (scene.getCamera()).getRay(u, v);
-
-            RayTracer::Color pixelColor = traceRay(ray, scene);
+            // RayTracer::Color pixelColor = traceRay(ray, scene);
             pixelColor.clamp();
-            // temporary need rayyan to implement color
             image.setPixel(
                 x, y,
                 static_cast<uint8_t>(255 * pixelColor.r),

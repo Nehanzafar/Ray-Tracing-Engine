@@ -27,6 +27,7 @@ Scene SceneParser::load(const string &JSONFILE)
 
     Scene scene;
 
+    // need to add input validation
     // set the camera
     if (config.contains("camera"))
     {
@@ -105,6 +106,12 @@ Scene SceneParser::load(const string &JSONFILE)
                         &material));
             }
         }
+    }
+
+    if (config.contains("render"))
+    {
+        json render = config["render"];
+        scene.getCamera().setSamplesPerPixel(render["samples_per_pixel"]);
     }
 
     return scene;
