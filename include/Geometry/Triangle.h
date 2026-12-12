@@ -13,10 +13,10 @@ private:
     Vec3 v0_, v1_, v2_;
     Vec3 edge1_, edge2_; // precomputed: v1 - v0, v2 - v0
     Vec3 normal_;        // precomputed, normalized
-    const RayTracer::Material *material_;
+    const std::shared_ptr<RayTracer::Material> material_;
 
 public:
-    Triangle(const Vec3 &v0, const Vec3 &v1, const Vec3 &v2, const RayTracer::Material *material);
+    Triangle(const Vec3 &v0, const Vec3 &v1, const Vec3 &v2, const std::shared_ptr<RayTracer::Material> material);
 
     bool hit(const RayTracer::Ray &ray, Interval ray_t, HitRecord &record) const override;
 

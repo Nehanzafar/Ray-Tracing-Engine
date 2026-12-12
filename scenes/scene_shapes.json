@@ -1,0 +1,90 @@
+{
+  "camera": {
+    "position": [-2,2,1],
+    "look_at": [0, 0, -1],
+    "up": [0, 1, 0],
+    "fov": 90,
+    "aspect_ratio": 1.7778
+  },
+
+  "backgroundColor": [0.5, 0.7, 1.0],
+
+  "objects": [
+    {
+      "type": "plane",
+      "point": [0, -0.5, 0],
+      "normal": [0, 1, 0],
+      "material": {
+        "id": "ground",
+        "type": "diffuse",
+        "color": [0.8, 0.8, 0.0]
+      }
+    },
+    {
+      "type": "sphere",
+      "center": [0, 0, -1.5],
+      "radius": 0.5,
+      "material": {
+        "id": "center",
+        "type": "diffuse",
+        "color": [0.7, 0.3, 0.3]
+      }
+    },
+    {
+      "type": "sphere",
+      "center": [-1.2, 0, -1.5],
+      "radius": 0.5,
+      "material": {
+        "id": "silver_mirror",
+        "type": "metal",
+        "color": [0.8, 0.8, 0.8],
+        "fuzz": 0.0
+      }
+    },
+    {
+      "type": "sphere",
+      "center": [1.2, 0, -1.5],
+      "radius": 0.5,
+      "material": {
+        "id": "gold_fuzzy",
+        "type": "metal",
+        "color": [0.8, 0.6, 0.2],
+        "fuzz": 0.3
+      }
+    },
+    {
+      "type": "sphere",
+      "center": [0.5, -0.3, -0.9],
+      "radius": 0.2,
+      "material": {
+        "id": "copper_very_fuzzy",
+        "type": "metal",
+        "color": [0.72, 0.45, 0.2],
+        "fuzz": 1.0
+      }
+    },
+    {
+      "type": "triangle",
+      "vertices": [
+        [-1.8, -0.5, -3.0],
+        [1.8, -0.5, -3.0],
+        [0.0, 1.6, -3.0]
+      ],
+      "material": {
+        "id": "blue_backdrop",
+        "type": "metal",
+        "color": [0.4, 0.5, 0.9],
+        "fuzz": 0.05
+      }
+    }
+  ],
+
+  "render": {
+    "width": 1280,
+    "height": 720,
+    "samples_per_pixel": 64,
+    "max_depth": 20,
+    "use_bvh": true,
+    "output": "output/shapes_fuzz_scene.png"
+  }
+}

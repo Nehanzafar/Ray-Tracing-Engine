@@ -8,7 +8,7 @@ namespace
     constexpr double kParallelEpsilon = 1e-8;
 }
 
-Plane::Plane(const Vec3 &point, const Vec3 &normal, const RayTracer::Material *material) : point_(point), normal_(normal), material_(material)
+Plane::Plane(const Vec3 &point, const Vec3 &normal, const std::shared_ptr<RayTracer::Material> material) : point_(point), normal_(normal), material_(material)
 {
 
     if (normal.length() < 1e-12)

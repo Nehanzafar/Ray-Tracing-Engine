@@ -15,7 +15,9 @@ public:
         RayTracer::ImageBuffer &image);
 
 private:
-    RayTracer::Color traceRay(const RayTracer::Ray &ray, const Scene &scene);
+    RayTracer::Color traceRay(const RayTracer::Ray &ray, int depth, const Scene &scene);
 };
+
+float randomFloat(float minVal, float maxVal);
 
 #endif

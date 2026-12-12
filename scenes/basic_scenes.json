@@ -12,39 +12,23 @@
   "objects": [
     {
       "type": "sphere",
-      "center": [0, 0, -5],
+      "center": [0, 1, -3],
       "radius": 1,
       "material": {
-        "color": [1, 0, 0]
-      }
-    },
-    {
-      "type": "triangle",
-      "vertices": [
-        [2, 2, -5],
-        [0, -5, -5],
-        [5, 0, -5]
-      ],
-      "material": {
-        "color": [0, 1, 0]
-      }
-    },
-
-    {
-      "type": "plane",
-      "point": [0, -2, 0],
-      "normal": [0, 1, 0],
-
-      "material": {
-        "color": [0, 1, 0]
+        "id": "red",
+        "type": "metal",
+        "color": [1, 0, 0],
+        "fuzz": 1.0
       }
     },
     {
       "type": "sphere",
-      "center": [0, 5, -5],
-      "radius": 2,
+      "center": [0, -100.5, -1],
+      "radius": 100,
       "material": {
-        "color": [1, 0, 0]
+      "id": "green",
+        "type": "diffuse",
+        "color": [0, 1, 0]
       }
     }
   ],

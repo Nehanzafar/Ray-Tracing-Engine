@@ -40,9 +40,15 @@ void Scene::setCamera(
         aspectRatio);
 }
 
-RayTracer::Camera Scene::getCamera() const
+// Scene.cpp
+RayTracer::Camera &Scene::getCamera()
 {
-    return this->RTcamera;
+    return RTcamera;
+}
+
+const RayTracer::Camera &Scene::getCamera() const
+{
+    return RTcamera;
 }
 
 RayTracer::Color Scene::getBackground() const

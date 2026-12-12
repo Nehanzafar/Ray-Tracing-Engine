@@ -2,7 +2,7 @@
 #include <cmath>
 #include <stdexcept>
 
-Sphere::Sphere(const Vec3 &center, double radius, const RayTracer::Material *material) : center_(center), radius_(radius), material_(material)
+Sphere::Sphere(const Vec3 &center, double radius, const std::shared_ptr<RayTracer::Material> material) : center_(center), radius_(radius), material_(material)
 {
     if (radius <= 0)
     {
@@ -38,7 +38,7 @@ bool Sphere::
             return false;
         }
     }
-    //Real hit so we will save the results
+    // Real hit so we will save the results
     record.t = root;
     record.point = ray.at(root);
     const Vec3 outward_normal = (record.point - center_) * (1.0 / radius_);

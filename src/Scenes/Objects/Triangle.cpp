@@ -9,8 +9,8 @@ namespace
     constexpr double kParallelEpsilon = 1e-8;
 }
 
-Triangle::Triangle(const Vec3 &v0, const Vec3 &v1, const Vec3 &v2, const RayTracer::Material *material) : v0_(v0), v1_(v1), v2_(v2), edge1_(v1 - v0), edge2_(v2 - v0),
-                                                                                                          normal_(0.0, 0.0, 0.0), material_(material)
+Triangle::Triangle(const Vec3 &v0, const Vec3 &v1, const Vec3 &v2, const std::shared_ptr<RayTracer::Material> material) : v0_(v0), v1_(v1), v2_(v2), edge1_(v1 - v0), edge2_(v2 - v0),
+                                                                                                                          normal_(0.0, 0.0, 0.0), material_(material)
 {
     const Vec3 n = edge1_.cross(edge2_);
     if (n.length() < 1e-12)

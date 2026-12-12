@@ -1,14 +1,21 @@
 #include "Parsing/SceneParser.h"
 #include <stdexcept>
 #include <fstream>
+#include <memory>
 
 #include <nlohmann/json.hpp>
 using json = nlohmann::json;
 
+// Import Geometeries
 #include <memory>
 #include "Geometry/Sphere.h"
 #include "Geometry/Plane.h"
 #include "Geometry/Triangle.h"
+
+// Import Materials
+#include "Materials/Diffuse.h"
+#include "Materials/Metal.h"
+#include "Materials/Dielectric.h"
 
 Scene SceneParser::load(const string &JSONFILE)
 {
@@ -61,11 +68,68 @@ Scene SceneParser::load(const string &JSONFILE)
     if (config.contains("objects"))
     {
         json objects = config["objects"];
-        RayTracer::Material material;
         for (auto object : objects)
         {
             if (object["type"] == "sphere")
             {
+                std::shared_ptr<RayTracer::Material> material;
+
+                if (object.contains("material"))
+                {
+                    json materialJson = object["material"];
+
+                    if (materialJson["type"] == "diffuse")
+                    {
+                        material = std::make_shared<RayTracer::Diffuse>(
+                            RayTracer::Color(
+                                materialJson["color"][0],
+                                materialJson["color"][1],
+                                materialJson["color"][2]));
+                    }
+                    else if (materialJson["type"] == "metal")
+                    {
+                        material = std::make_shared<RayTracer::Metal>(
+                            RayTracer::Color(
+                                materialJson["color"][0],
+                                materialJson["color"][1],
+                                materialJson["color"][2]),
+                            materialJson["fuzz"]);
+                    }
+                    else if (materialJson["type"] == "dielectric")
+                    {
+                        // material = std::make_shared<RayTracer::Dielectric>(
+                        //     /* dielectric constructor arguments */
+                        // );
+                    }
+                }
+                else
+                {
+                    json materialJson = defaultVals["material"];
+
+                    if (materialJson["type"] == "diffuse")
+                    {
+                        material = std::make_shared<RayTracer::Diffuse>(
+                            RayTracer::Color(
+                                materialJson["color"][0],
+                                materialJson["color"][1],
+                                materialJson["color"][2]));
+                    }
+                    else if (materialJson["type"] == "metal")
+                    {
+                        material = std::make_shared<RayTracer::Metal>(
+                            RayTracer::Color(
+                                materialJson["color"][0],
+                                materialJson["color"][1],
+                                materialJson["color"][2]),
+                            materialJson["fuzz"]);
+                    }
+                    else if (materialJson["type"] == "dielectric")
+                    {
+                        // material = std::make_shared<RayTracer::Dielectric>(
+                        //     /* dielectric constructor arguments */
+                        // );
+                    }
+                }
 
                 scene.addObject(
                     std::make_shared<Sphere>(
@@ -73,11 +137,70 @@ Scene SceneParser::load(const string &JSONFILE)
                              object["center"][1],
                              object["center"][2]),
                         object["radius"],
-                        &material));
+                        material));
             }
 
             else if (object["type"] == "triangle")
             {
+                std::shared_ptr<RayTracer::Material> material;
+
+                if (object.contains("material"))
+                {
+                    json materialJson = object["material"];
+
+                    if (materialJson["type"] == "diffuse")
+                    {
+                        material = std::make_shared<RayTracer::Diffuse>(
+                            RayTracer::Color(
+                                materialJson["color"][0],
+                                materialJson["color"][1],
+                                materialJson["color"][2]));
+                    }
+                    else if (materialJson["type"] == "metal")
+                    {
+                        material = std::make_shared<RayTracer::Metal>(
+                            RayTracer::Color(
+                                materialJson["color"][0],
+                                materialJson["color"][1],
+                                materialJson["color"][2]),
+                            materialJson["fuzz"] // add input validation for this and normal fuzz factor of 1.0
+                        );
+                    }
+                    else if (materialJson["type"] == "dielectric")
+                    {
+                        // material = std::make_shared<RayTracer::Dielectric>(
+                        //     /* dielectric constructor arguments */
+                        // );
+                    }
+                }
+                else
+                {
+                    json materialJson = defaultVals["material"];
+
+                    if (materialJson["type"] == "diffuse")
+                    {
+                        material = std::make_shared<RayTracer::Diffuse>(
+                            RayTracer::Color(
+                                materialJson["color"][0],
+                                materialJson["color"][1],
+                                materialJson["color"][2]));
+                    }
+                    else if (materialJson["type"] == "metal")
+                    {
+                        material = std::make_shared<RayTracer::Metal>(
+                            RayTracer::Color(
+                                materialJson["color"][0],
+                                materialJson["color"][1],
+                                materialJson["color"][2]),
+                            materialJson["fuzz"]);
+                    }
+                    else if (materialJson["type"] == "dielectric")
+                    {
+                        // material = std::make_shared<RayTracer::Dielectric>(
+                        //     /* dielectric constructor arguments */
+                        // );
+                    }
+                }
 
                 scene.addObject(
                     std::make_shared<Triangle>(
@@ -90,10 +213,68 @@ Scene SceneParser::load(const string &JSONFILE)
                         Vec3(object["vertices"][2][0],
                              object["vertices"][2][1],
                              object["vertices"][2][2]),
-                        &material));
+                        material));
             }
             else if (object["type"] == "plane")
             {
+                std::shared_ptr<RayTracer::Material> material;
+
+                if (object.contains("material"))
+                {
+                    json materialJson = object["material"];
+
+                    if (materialJson["type"] == "diffuse")
+                    {
+                        material = std::make_shared<RayTracer::Diffuse>(
+                            RayTracer::Color(
+                                materialJson["color"][0],
+                                materialJson["color"][1],
+                                materialJson["color"][2]));
+                    }
+                    else if (materialJson["type"] == "metal")
+                    {
+                        material = std::make_shared<RayTracer::Metal>(
+                            RayTracer::Color(
+                                materialJson["color"][0],
+                                materialJson["color"][1],
+                                materialJson["color"][2]),
+                            materialJson["fuzz"]);
+                    }
+                    else if (materialJson["type"] == "dielectric")
+                    {
+                        // material = std::make_shared<RayTracer::Dielectric>(
+                        //     /* dielectric constructor arguments */
+                        // );
+                    }
+                }
+                else
+                {
+                    json materialJson = defaultVals["material"];
+
+                    if (materialJson["type"] == "diffuse")
+                    {
+                        material = std::make_shared<RayTracer::Diffuse>(
+                            RayTracer::Color(
+                                materialJson["color"][0],
+                                materialJson["color"][1],
+                                materialJson["color"][2]));
+                    }
+                    else if (materialJson["type"] == "metal")
+                    {
+                        material = std::make_shared<RayTracer::Metal>(
+                            RayTracer::Color(
+                                materialJson["color"][0],
+                                materialJson["color"][1],
+                                materialJson["color"][2]),
+                            materialJson["fuzz"]);
+                    }
+                    else if (materialJson["type"] == "dielectric")
+                    {
+                        // material = std::make_shared<RayTracer::Dielectric>(
+                        //     /* dielectric constructor arguments */
+                        // );
+                    }
+                }
 
                 scene.addObject(
                     std::make_shared<Plane>(
@@ -103,7 +284,7 @@ Scene SceneParser::load(const string &JSONFILE)
                         Vec3(object["normal"][0],
                              object["normal"][1],
                              object["normal"][2]),
-                        &material));
+                        material));
             }
         }
     }
@@ -111,7 +292,8 @@ Scene SceneParser::load(const string &JSONFILE)
     if (config.contains("render"))
     {
         json render = config["render"];
-        scene.getCamera().setSamplesPerPixel(render["samples_per_pixel"]);
+        (scene.getCamera()).samples_per_pixel = render["samples_per_pixel"].get<int>();
+
     }
 
     return scene;

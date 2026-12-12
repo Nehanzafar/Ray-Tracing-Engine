@@ -13,13 +13,14 @@ namespace RayTracer
         Vec3 horizontal;
         Vec3 vertical;
         Vec3 lowerLeftCorner;
-        int samples_per_pixel = 5;
         double pixel_samples_scale;
 
         int imageHeight;
         int imageWidth;
+        int max_depth = 10;
 
     public:
+        int samples_per_pixel = 5;
         Camera(
             const Vec3 &lookFrom,
             const Vec3 &lookAt,
@@ -28,10 +29,12 @@ namespace RayTracer
             double aspectRatio);
         Ray getRay(double u, double v) const;
         Vec3 sample_square() const;
-        void setSamplesPerPixel(int num);
-        int getSamplesPerPixel();
+
         void setImageHeight(int imageHeight);
         void setImageWidth(int imageWidth);
+
+        void setMaxDepth(int num);
+        int getMaxDepth();
     };
 }
 

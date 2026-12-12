@@ -13,10 +13,10 @@ class Plane : public Hittable
 private:
     Vec3 point_;
     Vec3 normal_; // stored normalized
-    const RayTracer::Material *material_;
+    const std::shared_ptr<RayTracer::Material> material_;
 
 public:
-    Plane(const Vec3 &point, const Vec3 &normal, const RayTracer::Material *material);
+    Plane(const Vec3 &point, const Vec3 &normal, const std::shared_ptr<RayTracer::Material> material);
 
     bool hit(const RayTracer::Ray &ray, Interval ray_t, HitRecord &record) const override;
 

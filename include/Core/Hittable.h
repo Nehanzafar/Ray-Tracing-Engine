@@ -5,6 +5,11 @@
 #include "RTConstants.h"
 #include "Materials/Material.h"
 
+namespace RayTracer
+{
+    class Material; // forward declaration
+}
+
 // Everything the shading system needs to know about a single ray-object hit.
 struct HitRecord
 {
@@ -12,7 +17,7 @@ struct HitRecord
     Vec3 normal{0.0, 0.0, 0.0}; // always points against the incoming ray
     double t = 0.0;
     bool front_face = true; // true if the ray hit the outside of the surface
-    const RayTracer::Material *material = nullptr;
+    std::shared_ptr<RayTracer::Material> material = nullptr;
 
     // outward_normal must be unit length.
     void set_face_normal(const RayTracer::Ray &ray, const Vec3 &outward_normal)

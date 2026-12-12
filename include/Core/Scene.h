@@ -27,7 +27,9 @@ public:
         Vec3 Up,
         double FOV,
         double aspectRatio);
-    RayTracer::Camera getCamera() const;
+    // Scene.h
+    RayTracer::Camera &getCamera();             // non-const: parser can set samples, etc.
+    const RayTracer::Camera &getCamera() const; // const: renderer can read from a const Scene
     bool hit(const RayTracer::Ray &ray, Interval ray_t, HitRecord &record) const;
 };
 

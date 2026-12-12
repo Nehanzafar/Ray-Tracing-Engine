@@ -10,10 +10,10 @@ class Sphere : public Hittable
 private:
     Vec3 center_;
     double radius_;
-    const RayTracer::Material *material_;
+    const std::shared_ptr<RayTracer::Material> material_;
 
 public:
-    Sphere(const Vec3 &center, double radius, const RayTracer::Material *material);
+    Sphere(const Vec3 &center, double radius, const std::shared_ptr<RayTracer::Material> material);
 
     bool hit(const RayTracer::Ray &ray, Interval ray_t, HitRecord &record) const override;
 

@@ -61,15 +61,8 @@ Vec3 Camera::sample_square() const
         random_double() - 0.5, random_double() - 0.5, 0);
 }
 
-void Camera::setSamplesPerPixel(int num)
-{
-    this->samples_per_pixel = num;
-}
 
-int Camera::getSamplesPerPixel()
-{
-    return samples_per_pixel;
-}
+
 
 void Camera::setImageHeight(int imageHeight)
 {
@@ -79,4 +72,14 @@ void Camera::setImageHeight(int imageHeight)
 void Camera::setImageWidth(int imageWidth)
 {
     this->imageWidth = imageWidth;
+}
+
+void Camera::setMaxDepth(int num)
+{
+    this->max_depth = num;
+}
+
+int Camera::getMaxDepth()
+{
+    return this->max_depth;
 }
