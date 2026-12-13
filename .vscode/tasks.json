@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build and Run RayTracer",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "cmake --build build --config Debug; if ($LASTEXITCODE -eq 0) { & '.\\build\\src\\Debug\\RayTracer.exe' }"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+      
+    }
+  ]
+}
