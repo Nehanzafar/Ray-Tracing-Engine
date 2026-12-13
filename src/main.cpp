@@ -6,6 +6,75 @@
 #include <memory>
 
 #include "Parsing/SceneParser.h"
+
+#include <filesystem>
+#include <iostream>
+#include <algorithm>
+#include <cstdint>
+#include <filesystem>
+#include <fstream>
+#include <stdexcept>
+
+#include <cstdint>
+#include <filesystem>
+#include <fstream>
+#include <stdexcept>
+
+#include <cstdint>
+#include <filesystem>
+#include <fstream>
+#include <stdexcept>
+#include <vector>
+
+#include <iomanip>
+#include <sstream>
+
+void savePpm(const std::vector<std::uint8_t> &pixels, int width, int height)
+{
+    const std::size_t expectedSize =
+        static_cast<std::size_t>(width) * height * 4;
+
+    if (width <= 0 || height <= 0 || pixels.size() != expectedSize)
+    {
+        throw std::invalid_argument("Invalid dimensions or RGBA pixel buffer size");
+    }
+
+    std::filesystem::create_directories("export");
+
+    // Make the current time stamp the file name
+    auto now = std::chrono::system_clock::now();
+    std::time_t time = std::chrono::system_clock::to_time_t(now);
+
+    std::tm localTime{};
+    localtime_s(&localTime, &time); // MSVC / Windows
+
+    std::ostringstream filename;
+    filename << "export/render_"
+             << std::put_time(&localTime, "%Y%m%d_%H%M%S")
+             << ".ppm";
+    std::filesystem::path outputPath = filename.str();
+    std::ofstream out(outputPath, std::ios::binary);
+    if (!out)
+    {
+        throw std::runtime_error("Could not open export/render.ppm");
+    }
+
+    out << "P6\n"
+        << width << ' ' << height << "\n255\n";
+
+    for (std::size_t i = 0; i < pixels.size(); i += 4)
+    {
+        out.write(reinterpret_cast<const char *>(pixels.data() + i), 3);
+    }
+
+    if (!out)
+    {
+        throw std::runtime_error("Could not open output file: " + outputPath.string());
+    }
+
+    std::cout << "Image successfully saved to " << outputPath.string() << endl;;
+}
+
 int main(int argc, char *argv[])
 {
     try
@@ -33,6 +102,7 @@ int main(int argc, char *argv[])
         Renderer renderer;
 
         renderer.render(scene, image);
+
         auto end = std::chrono::steady_clock::now();
         double seconds = std::chrono::duration<double>(end - start).count();
         int hours = static_cast<int>(seconds / 3600);
@@ -61,6 +131,8 @@ int main(int argc, char *argv[])
 
         // UploadTexture(texture);
         CloseWindow();
+
+        savePpm(image.pixels, image.getWidth(), image.getHeight());
     }
     catch (const std::exception &e)
     {
