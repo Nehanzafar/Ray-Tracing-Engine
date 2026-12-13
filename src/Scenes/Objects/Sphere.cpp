@@ -10,6 +10,17 @@ Sphere::Sphere(const Vec3 &center, double radius, const std::shared_ptr<RayTrace
     }
 }
 
+// Sphere bounding box
+//   The sphere reaches `radius` away from the centre in every direction:
+//   Formula:  min corner = center - (r, r, r)
+//             max corner = center + (r, r, r)
+bool Sphere::boundingBox(AABB &outBox) const
+{
+    const Vec3 r(radius_, radius_, radius_);
+    outBox = AABB(center_ - r, center_ + r);
+    return true;
+}
+
 // Solve |O + tD - C|^2 = r^2, a quadratic in t:
 //   a t^2 + 2 b t + c = 0, with a = D.D, h = (O-C).D, c = (O-C).(O-C) - r^2
 bool Sphere::
@@ -48,7 +59,6 @@ bool Sphere::
 }
 
 // Sphere::hit  -  ray-sphere intersection (quadratic equation)
-
 // Notation:  . = dot product
 //
 // Ray:     P(t) = O + t*D          (O = origin, D = direction)

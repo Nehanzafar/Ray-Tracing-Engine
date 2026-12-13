@@ -19,7 +19,9 @@ public:
     Triangle(const Vec3 &v0, const Vec3 &v1, const Vec3 &v2, const std::shared_ptr<RayTracer::Material> material);
 
     bool hit(const RayTracer::Ray &ray, Interval ray_t, HitRecord &record) const override;
-
+    //bounding box for the BVH
+    bool boundingBox(AABB &outBox) const override;
+    
     const Vec3 &v0() const { return v0_; }
     const Vec3 &v1() const { return v1_; }
     const Vec3 &v2() const { return v2_; }

@@ -4,6 +4,7 @@
 
 #include "RTConstants.h"
 #include "Materials/Material.h"
+#include "Acceleration/AABB.h"
 
 namespace RayTracer
 {
@@ -34,6 +35,8 @@ public:
     // On a hit, record is filled in.
     virtual bool hit(const RayTracer::Ray &ray, Interval ray_t, HitRecord &record) const = 0;
 
+    // the smallest axis-aligned box that contains this object
+    virtual bool boundingBox(AABB &outBox) const = 0;
     virtual ~Hittable() = default;
 };
 

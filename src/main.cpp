@@ -11,19 +11,9 @@
 #include <iostream>
 #include <algorithm>
 #include <cstdint>
-#include <filesystem>
 #include <fstream>
 #include <stdexcept>
 
-#include <cstdint>
-#include <filesystem>
-#include <fstream>
-#include <stdexcept>
-
-#include <cstdint>
-#include <filesystem>
-#include <fstream>
-#include <stdexcept>
 #include <vector>
 
 #include <iomanip>
@@ -101,9 +91,17 @@ int main(int argc, char *argv[])
         // Init the renderer
         Renderer renderer;
 
+        // Time ONLY the render, so the BVH on/off comparison is fair (window and texture setup above are not part of it).
+        start = std::chrono::steady_clock::now();
         renderer.render(scene, image);
-
         auto end = std::chrono::steady_clock::now();
+
+        std::cout << "Objects: " << scene.objectCount()
+                  << " (" << scene.unboundedCount() << " planes outside the BVH)\n";
+        std::cout << "BVH: " << (scene.isUsingBVH() ? "ON" : "OFF")
+                  << ", height " << scene.bvhHeight()
+                  << ", nodes " << scene.bvhNodeCount() << "\n";
+
         double seconds = std::chrono::duration<double>(end - start).count();
         int hours = static_cast<int>(seconds / 3600);
         int minutes = static_cast<int>(seconds / 60) % 60;

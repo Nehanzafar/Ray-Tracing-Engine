@@ -19,6 +19,13 @@ Plane::Plane(const Vec3 &point, const Vec3 &normal, const std::shared_ptr<RayTra
     normal_ = normal.normalized();
 }
 
+// Plane bounding box
+// An infinite plane has no finite box. Returning false tells the Scene to keep planes OUTSIDE the BVH and test them separately.
+
+bool Plane::boundingBox(AABB & /*outBox*/) const
+{
+    return false;
+}
 bool Plane::hit(const RayTracer::Ray &ray, Interval ray_t, HitRecord &record) const
 {
 

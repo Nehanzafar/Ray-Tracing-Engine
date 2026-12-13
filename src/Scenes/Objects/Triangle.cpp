@@ -20,6 +20,17 @@ Triangle::Triangle(const Vec3 &v0, const Vec3 &v1, const Vec3 &v2, const std::sh
     normal_ = n.normalized();
 }
 
+// Triangle bounding box
+// Formula: min corner = (min of the 3 x's, min of the 3 y's, min of the 3 z's)
+//          max corner = (max of the 3 x's, max of the 3 y's, max of the 3 z's)
+// Built as the union of two boxes: (v0, v1) and (v2, v2).
+// A flat triangle (e.g. lying in y = 0) gets a tiny thickness from AABB so the box test can still hit it.
+
+bool Triangle::boundingBox(AABB &outBox) const
+{
+    outBox = AABB(AABB(v0_, v1_), AABB(v2_, v2_));
+    return true;
+}
 // Using Moller-Trumblore Algorithm
 bool Triangle::hit(const RayTracer::Ray &ray, Interval ray_t, HitRecord &record) const
 {

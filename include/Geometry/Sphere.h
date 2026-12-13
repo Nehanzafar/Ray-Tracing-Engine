@@ -16,6 +16,8 @@ public:
     Sphere(const Vec3 &center, double radius, const std::shared_ptr<RayTracer::Material> material);
 
     bool hit(const RayTracer::Ray &ray, Interval ray_t, HitRecord &record) const override;
+    // bounding box for the BVH
+    bool boundingBox(AABB &outBox) const override;
 
     const Vec3 &center() const { return center_; }
     double radius() const { return radius_; }
