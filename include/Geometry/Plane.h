@@ -19,7 +19,8 @@ public:
     Plane(const Vec3 &point, const Vec3 &normal, const std::shared_ptr<RayTracer::Material> material);
 
     bool hit(const RayTracer::Ray &ray, Interval ray_t, HitRecord &record) const override;
-
+    //bounding box for the BVH
+    bool boundingBox(AABB &outBox) const override;
     const Vec3 &point() const { return point_; }
     const Vec3 &normal() const { return normal_; }
 };

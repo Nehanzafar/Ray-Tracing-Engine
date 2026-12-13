@@ -283,11 +283,16 @@ Scene SceneParser::load(const string &JSONFILE)
         }
     }
 
-    if (config.contains("render"))
-    {
+    if (config.contains("render")){
         json render = config["render"];
         (scene.getCamera()).samples_per_pixel = render["samples_per_pixel"].get<int>();
+
+        //"use_bvh": true / false   (missing -> true)
+        scene.setUseBVH(render.value("use_bvh", true));
     }
+
+    //build the BVH once, after ALL objects have been added
+    scene.buildBVH();
 
     return scene;
 }

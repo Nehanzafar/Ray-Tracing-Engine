@@ -185,8 +185,8 @@
   "render": {
     "width": 1280,
     "height": 720,
-    "samples_per_pixel": 256,
-    "max_depth": 10,
+    "samples_per_pixel": 16,
+    "max_depth": 64,
     "use_bvh": true,
     "output": "output/metal_diffuse_scene.png"
   }
