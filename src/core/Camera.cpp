@@ -23,13 +23,17 @@ Camera::Camera(
     // Calculate the viewport height
     constexpr double pi = 3.14159265358979323846;
     double theta = verticalFov * pi / 180.0;
-    double ViewportHeight = 2 * tan(theta / 2);
+    double ViewportHeight = 2 * tan(theta / 2) * focus_dist;
     double ViewportWidth = aspectRatio * ViewportHeight;
 
     this->horizontal = U * ViewportWidth;
     this->vertical = V * ViewportHeight;
 
-    this->lowerLeftCorner = origin - (horizontal * 0.5) - (vertical * 0.5) - W;
+    this->lowerLeftCorner = origin - (horizontal * 0.5) - (vertical * 0.5) - (W * focus_dist);
+
+    auto defocus_radius = focus_dist * tan(degrees_to_radians(defocus_angle / 2));
+    defocus_disk_u = U * defocus_radius;
+    defocus_disk_v = V * defocus_radius;
 }
 
 Ray Camera::getRay(double u, double v) const
@@ -39,7 +43,7 @@ Ray Camera::getRay(double u, double v) const
     Vec3 pixel_sample = lowerLeftCorner +
                         (horizontal * (u + offset.x / imageWidth)) +
                         (vertical * (v + offset.y / imageHeight));
-    Vec3 ray_origin = origin;
+    Vec3 ray_origin = (defocus_angle < 0) ? origin : defocus_disk_sample();
     Vec3 ray_direction = (pixel_sample - ray_origin).normalized();
 
     // Vec3 pixelPoint = lowerLeftCorner + (horizontal * u) + (vertical * v);
@@ -61,9 +65,6 @@ Vec3 Camera::sample_square() const
         random_double() - 0.5, random_double() - 0.5, 0);
 }
 
-
-
-
 void Camera::setImageHeight(int imageHeight)
 {
     this->imageHeight = imageHeight;
@@ -82,4 +83,10 @@ void Camera::setMaxDepth(int num)
 int Camera::getMaxDepth()
 {
     return this->max_depth;
+}
+
+Vec3 Camera::defocus_disk_sample() const
+{
+    auto p = Vec3::random_in_unit_disk();
+    return origin + (defocus_disk_u * p.x) + (defocus_disk_v * p.y);
 }

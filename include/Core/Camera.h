@@ -19,8 +19,15 @@ namespace RayTracer
         int imageWidth;
         int max_depth = 10;
 
+        // Defocus disk radius
+        Vec3 defocus_disk_u;
+        Vec3 defocus_disk_v;
+
     public:
         int samples_per_pixel = 5;
+        double defocus_angle = 0;
+        double focus_dist = 10;
+
         Camera(
             const Vec3 &lookFrom,
             const Vec3 &lookAt,
@@ -35,6 +42,8 @@ namespace RayTracer
 
         void setMaxDepth(int num);
         int getMaxDepth();
+
+        Vec3 defocus_disk_sample() const;
     };
 }
 

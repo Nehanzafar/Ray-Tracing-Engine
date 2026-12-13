@@ -94,8 +94,18 @@ Vec3 Vec3::unit_vector(const Vec3 &v)
 
 Vec3 Vec3::refract(const Vec3 &uv, const Vec3 &n, double etai_over_etat)
 {
-    auto cost_theta = std::fmin(uv.dot(n) * -1, 1.0);
-    Vec3 r_out_perp = (uv + cos_theta * n) * etai_over_etat;
-    Vec3 r_out_parallel = -std::sqrt(std::fabs(1.0 - r_out_perp.length_squared())) * n;
+    auto cos_theta = std::fmin(uv.dot(n) * -1, 1.0);
+    Vec3 r_out_perp = (uv + n * cos_theta) * etai_over_etat;
+    Vec3 r_out_parallel = n * (-std::sqrt(std::fabs(1.0 - r_out_perp.length_squared())));
     return r_out_perp + r_out_parallel;
+}
+
+Vec3 Vec3::random_in_unit_disk()
+{
+    while (true)
+    {
+        Vec3 p = Vec3(random_double(-1, 1), random_double(-1, 1), 0);
+        if (p.length_squared() < 1)
+            return p;
+    }
 }

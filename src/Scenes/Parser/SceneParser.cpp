@@ -97,9 +97,8 @@ Scene SceneParser::load(const string &JSONFILE)
                     }
                     else if (materialJson["type"] == "dielectric")
                     {
-                        // material = std::make_shared<RayTracer::Dielectric>(
-                        //     /* dielectric constructor arguments */
-                        // );
+                        material = std::make_shared<RayTracer::Dielectric>(
+                            materialJson["refractive_index"]);
                     }
                 }
                 else
@@ -125,9 +124,8 @@ Scene SceneParser::load(const string &JSONFILE)
                     }
                     else if (materialJson["type"] == "dielectric")
                     {
-                        // material = std::make_shared<RayTracer::Dielectric>(
-                        //     /* dielectric constructor arguments */
-                        // );
+                        material = std::make_shared<RayTracer::Dielectric>(
+                            materialJson["refractive_index"]);
                     }
                 }
 
@@ -168,9 +166,8 @@ Scene SceneParser::load(const string &JSONFILE)
                     }
                     else if (materialJson["type"] == "dielectric")
                     {
-                        // material = std::make_shared<RayTracer::Dielectric>(
-                        //     /* dielectric constructor arguments */
-                        // );
+                        material = std::make_shared<RayTracer::Dielectric>(
+                            materialJson["refractive_index"]);
                     }
                 }
                 else
@@ -196,9 +193,8 @@ Scene SceneParser::load(const string &JSONFILE)
                     }
                     else if (materialJson["type"] == "dielectric")
                     {
-                        // material = std::make_shared<RayTracer::Dielectric>(
-                        //     /* dielectric constructor arguments */
-                        // );
+                        material = std::make_shared<RayTracer::Dielectric>(
+                            materialJson["refractive_index"]);
                     }
                 }
 
@@ -242,9 +238,8 @@ Scene SceneParser::load(const string &JSONFILE)
                     }
                     else if (materialJson["type"] == "dielectric")
                     {
-                        // material = std::make_shared<RayTracer::Dielectric>(
-                        //     /* dielectric constructor arguments */
-                        // );
+                        material = std::make_shared<RayTracer::Dielectric>(
+                            materialJson["refractive_index"]);
                     }
                 }
                 else
@@ -270,9 +265,8 @@ Scene SceneParser::load(const string &JSONFILE)
                     }
                     else if (materialJson["type"] == "dielectric")
                     {
-                        // material = std::make_shared<RayTracer::Dielectric>(
-                        //     /* dielectric constructor arguments */
-                        // );
+                        material = std::make_shared<RayTracer::Dielectric>(
+                            materialJson["refractive_index"]);
                     }
                 }
 
@@ -293,7 +287,6 @@ Scene SceneParser::load(const string &JSONFILE)
     {
         json render = config["render"];
         (scene.getCamera()).samples_per_pixel = render["samples_per_pixel"].get<int>();
-
     }
 
     return scene;

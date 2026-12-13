@@ -7,77 +7,119 @@
     "aspect_ratio": 1.7778
   },
 
-  "backgroundColor": [0.05, 0.05, 0.1],
+  "backgroundColor": [0.8, 0.85, 1.0],
 
   "objects": [
     {
       "type": "plane",
       "point": [0, -2, 0],
       "normal": [0, 1, 0],
-      "material": { "color": [0.55, 0.45, 0.35] }
+      "material": {
+        "id": "floor",
+        "type": "diffuse",
+        "color": [0.55, 0.45, 0.35]
+      }
     },
     {
       "type": "plane",
       "point": [0, 6, 0],
       "normal": [0, -1, 0],
-      "material": { "color": [0.85, 0.85, 0.9] }
+      "material": {
+        "id": "ceiling",
+        "type": "diffuse",
+        "color": [0.85, 0.85, 0.9]
+      }
     },
     {
       "type": "plane",
       "point": [0, 0, -18],
       "normal": [0, 0, 1],
-      "material": { "color": [0.8, 0.75, 0.6] }
+      "material": {
+        "id": "back_wall",
+        "type": "diffuse",
+        "color": [0.8, 0.75, 0.6]
+      }
     },
     {
       "type": "plane",
       "point": [-10, 0, 0],
       "normal": [1, 0, 0],
-      "material": { "color": [0.7, 0.3, 0.3] }
+      "material": {
+        "id": "left_wall",
+        "type": "diffuse",
+        "color": [0.7, 0.3, 0.3]
+      }
     },
     {
       "type": "plane",
       "point": [10, 0, 0],
       "normal": [-1, 0, 0],
-      "material": { "color": [0.3, 0.5, 0.7] }
+      "material": {
+        "id": "right_wall",
+        "type": "diffuse",
+        "color": [0.3, 0.5, 0.7]
+      }
     },
-
     {
       "type": "sphere",
       "center": [-4, -0.5, -9],
       "radius": 1.5,
-      "material": { "color": [0.95, 0.95, 0.98] }
+      "material": {
+        "id": "snow_base",
+        "type": "diffuse",
+        "color": [0.95, 0.95, 0.98]
+      }
     },
     {
       "type": "sphere",
       "center": [-4, 1.3, -9],
       "radius": 1.0,
-      "material": { "color": [0.95, 0.95, 0.98] }
+      "material": {
+        "id": "snow_middle",
+        "type": "diffuse",
+        "color": [0.95, 0.95, 0.98]
+      }
     },
     {
       "type": "sphere",
       "center": [-4, 2.8, -9],
       "radius": 0.7,
-      "material": { "color": [0.95, 0.95, 0.98] }
+      "material": {
+        "id": "snow_head",
+        "type": "diffuse",
+        "color": [0.95, 0.95, 0.98]
+      }
     },
     {
       "type": "sphere",
       "center": [-4.25, 2.95, -8.35],
       "radius": 0.1,
-      "material": { "color": [0.05, 0.05, 0.05] }
+      "material": {
+        "id": "eye_left",
+        "type": "diffuse",
+        "color": [0.05, 0.05, 0.05]
+      }
     },
     {
       "type": "sphere",
       "center": [-3.75, 2.95, -8.35],
       "radius": 0.1,
-      "material": { "color": [0.05, 0.05, 0.05] }
+      "material": {
+        "id": "eye_right",
+        "type": "diffuse",
+        "color": [0.05, 0.05, 0.05]
+      }
     },
     {
       "type": "sphere",
       "center": [-4, 2.75, -8.25],
       "radius": 0.12,
-      "material": { "color": [1.0, 0.5, 0.0] }
+      "material": {
+        "id": "carrot_nose",
+        "type": "diffuse",
+        "color": [1.0, 0.5, 0.0]
+      }
     },
-
     {
       "type": "triangle",
       "vertices": [
@@ -85,7 +127,12 @@
         [6, -2, -8],
         [4.5, 1, -9.5]
       ],
-      "material": { "color": [0.9, 0.7, 0.2] }
+      "material": {
+        "id": "pyramid_front",
+        "type": "metal",
+        "color": [0.9, 0.7, 0.2],
+        "fuzz": 0.1
+      }
     },
     {
       "type": "triangle",
@@ -94,7 +141,11 @@
         [6, -2, -11],
         [4.5, 1, -9.5]
       ],
-      "material": { "color": [0.8, 0.5, 0.1] }
+      "material": {
+        "id": "pyramid_right",
+        "type": "diffuse",
+        "color": [0.8, 0.5, 0.1]
+      }
     },
     {
       "type": "triangle",
@@ -103,7 +154,12 @@
         [3, -2, -11],
         [4.5, 1, -9.5]
       ],
-      "material": { "color": [0.9, 0.7, 0.2] }
+      "material": {
+        "id": "pyramid_back",
+        "type": "metal",
+        "color": [0.9, 0.7, 0.2],
+        "fuzz": 0.1
+      }
     },
     {
       "type": "triangle",
@@ -112,65 +168,106 @@
         [3, -2, -8],
         [4.5, 1, -9.5]
       ],
-      "material": { "color": [0.8, 0.5, 0.1] }
+      "material": {
+        "id": "pyramid_left",
+        "type": "diffuse",
+        "color": [0.8, 0.5, 0.1]
+      }
     },
-
     {
       "type": "sphere",
       "center": [2, -1.6, -6],
       "radius": 0.4,
-      "material": { "color": [1.0, 0.1, 0.1] }
+      "material": {
+        "id": "ball_red",
+        "type": "diffuse",
+        "color": [1.0, 0.1, 0.1]
+      }
     },
     {
       "type": "sphere",
       "center": [1, -1.6, -4.27],
       "radius": 0.4,
-      "material": { "color": [1.0, 0.6, 0.0] }
+      "material": {
+        "id": "ball_orange",
+        "type": "metal",
+        "color": [1.0, 0.6, 0.0],
+        "fuzz": 0.1
+      }
     },
     {
       "type": "sphere",
       "center": [-1, -1.6, -4.27],
       "radius": 0.4,
-      "material": { "color": [1.0, 1.0, 0.1] }
+      "material": {
+        "id": "ball_yellow",
+        "type": "diffuse",
+        "color": [1.0, 1.0, 0.1]
+      }
     },
     {
       "type": "sphere",
       "center": [-2, -1.6, -6],
       "radius": 0.4,
-      "material": { "color": [0.1, 0.8, 0.2] }
+      "material": {
+        "id": "ball_green",
+        "type": "metal",
+        "color": [0.1, 0.8, 0.2],
+        "fuzz": 0.3
+      }
     },
     {
       "type": "sphere",
       "center": [-1, -1.6, -7.73],
       "radius": 0.4,
-      "material": { "color": [0.1, 0.4, 1.0] }
+      "material": {
+        "id": "ball_blue",
+        "type": "diffuse",
+        "color": [0.1, 0.4, 1.0]
+      }
     },
     {
       "type": "sphere",
       "center": [1, -1.6, -7.73],
       "radius": 0.4,
-      "material": { "color": [0.6, 0.2, 0.9] }
+      "material": {
+        "id": "ball_glass",
+        "type": "dielectric",
+        "refractive_index": 1.5
+      }
     },
-
     {
       "type": "sphere",
       "center": [0, 1.5, -12],
       "radius": 2.5,
-      "material": { "color": [0.75, 0.78, 0.82] }
+      "material": {
+        "id": "silver_mirror",
+        "type": "metal",
+        "color": [0.75, 0.78, 0.82],
+        "fuzz": 0.0
+      }
     },
     {
       "type": "sphere",
       "center": [-7, 4, -14],
       "radius": 1.0,
-      "material": { "color": [0.2, 0.9, 0.7] }
+      "material": {
+        "id": "teal_brushed",
+        "type": "metal",
+        "color": [0.2, 0.9, 0.7],
+        "fuzz": 0.25
+      }
     },
     {
       "type": "sphere",
       "center": [7, 3.5, -13],
       "radius": 1.2,
-      "material": { "color": [0.9, 0.3, 0.6] }
+      "material": {
+        "id": "pink_matte",
+        "type": "diffuse",
+        "color": [0.9, 0.3, 0.6]
+      }
     },
-
     {
       "type": "triangle",
       "vertices": [
@@ -178,7 +275,11 @@
         [3, 0, -17.9],
         [0, 5, -17.9]
       ],
-      "material": { "color": [0.8, 0.1, 0.15] }
+      "material": {
+        "id": "wall_triangle_red",
+        "type": "diffuse",
+        "color": [0.8, 0.1, 0.15]
+      }
     },
     {
       "type": "triangle",
@@ -187,7 +288,21 @@
         [1.5, 1, -17.8],
         [0, 3.5, -17.8]
       ],
-      "material": { "color": [0.95, 0.85, 0.2] }
+      "material": {
+        "id": "wall_triangle_gold",
+        "type": "metal",
+        "color": [0.95, 0.85, 0.2],
+        "fuzz": 0.1
+      }
     }
-  ]
+  ],
+
+  "render": {
+    "width": 1280,
+    "height": 720,
+    "samples_per_pixel": 16,
+    "max_depth": 10,
+    "use_bvh": true,
+    "output": "output/room_scene.png"
+  }
 }

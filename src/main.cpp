@@ -18,9 +18,6 @@ int main(int argc, char *argv[])
         RayTracer::ImageBuffer image(width, height);
         auto start = std::chrono::steady_clock::now();
 
-
-        // ... render the full frame at a small spp, e.g. 4 ...
-
         // Create an inital blank raylib texture
         Image blank = GenImageColor(width, height, BLACK);
 
@@ -38,12 +35,15 @@ int main(int argc, char *argv[])
         renderer.render(scene, image);
         auto end = std::chrono::steady_clock::now();
         double seconds = std::chrono::duration<double>(end - start).count();
-
-        int testSpp = 4 ;
-        double perSample = seconds / testSpp; // seconds per sample, whole frame
-
-        for (int spp : {4, 16, 64, 256, 500})
-            std::cout << spp << " spp -> ~" << perSample * spp << " s\n";
+        int hours = static_cast<int>(seconds / 3600);
+        int minutes = static_cast<int>(seconds / 60) % 60;
+        double remainingSeconds = std::fmod(seconds, 60.0);
+        std::cout << "************************************************\n";
+        std::cout << "The Processing time for your image was: \n";
+        std::cout << "Time Taken: " << hours << " hours, "
+                  << minutes << " minutes, "
+                  << remainingSeconds << " seconds\n";
+        std::cout << "************************************************\n";
 
         while (!WindowShouldClose())
         {
