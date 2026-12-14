@@ -35,7 +35,7 @@
   "render": {
     "width": 1280,
     "height": 720,
-    "samples_per_pixel": 5,
+    "samples_per_pixel": 64,
     "max_depth": 5,
     "use_bvh": true,
     "output": "output/reflective_scene.png"

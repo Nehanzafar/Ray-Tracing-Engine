@@ -1,0 +1,80 @@
+{
+  "camera": {
+    "position": [3.5, 2.5, 1.5],
+    "look_at": [0, 0.5, -3],
+    "up": [0, 1, 0],
+    "fov": 45,
+    "aspect_ratio": 1.7778
+  },
+
+  "backgroundColor": [0.5, 0.7, 1.0],
+
+  "objects": [
+    {
+      "type": "plane",
+      "point": [0, 0, 0],
+      "normal": [0, 1, 0],
+      "material": { "id": "ground", "type": "diffuse", "color": [0.5, 0.6, 0.3] }
+    },
+
+    {
+      "type": "sphere",
+      "center": [-1.9, 0.8, -3.2],
+      "radius": 0.8,
+      "material": { "id": "matte_red", "type": "diffuse", "color": [0.8, 0.1, 0.1] }
+    },
+    {
+      "type": "sphere",
+      "center": [0, 0.8, -3.2],
+      "radius": 0.8,
+      "material": { "id": "glass", "type": "dielectric", "refractive_index": 1.5 }
+    },
+    {
+      "type": "sphere",
+      "center": [1.9, 0.8, -3.2],
+      "radius": 0.8,
+      "material": { "id": "mirror_gold", "type": "metal", "color": [0.9, 0.7, 0.3], "fuzz": 0.0 }
+    },
+
+    {
+      "type": "sphere",
+      "center": [-1.1, 0.35, -1.8],
+      "radius": 0.35,
+      "material": { "id": "brushed_silver", "type": "metal", "color": [0.8, 0.8, 0.85], "fuzz": 0.3 }
+    },
+    {
+      "type": "sphere",
+      "center": [0, 0.35, -1.7],
+      "radius": 0.35,
+      "material": { "id": "matte_blue", "type": "diffuse", "color": [0.1, 0.25, 0.8] }
+    },
+    {
+      "type": "sphere",
+      "center": [1.1, 0.35, -1.8],
+      "radius": 0.35,
+      "material": { "id": "rough_copper", "type": "metal", "color": [0.85, 0.45, 0.3], "fuzz": 0.7 }
+    },
+
+    {
+      "type": "sphere",
+      "center": [-1.0, 0.5, -4.8],
+      "radius": 0.5,
+      "material": { "id": "matte_yellow", "type": "diffuse", "color": [0.9, 0.8, 0.1] }
+    },
+    {
+      "type": "sphere",
+      "center": [1.2, 0.5, -4.8],
+      "radius": 0.5,
+      "material": { "id": "purple_metal", "type": "metal", "color": [0.6, 0.3, 0.8], "fuzz": 0.1 }
+    }
+  ],
+
+  "render": {
+    "width": 1280,
+    "height": 720,
+    "samples_per_pixel": 128,
+    "max_depth": 20,
+    "use_bvh": true,
+    "output": "output/balls_scene.png"
+  }
+}
